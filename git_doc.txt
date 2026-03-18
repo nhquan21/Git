@@ -1,0 +1,92 @@
+git init 
+git status (Xem trạng thái file)
+git add . (Đẩy toàn bộ code lên)
+git add <tên file> (chỉ đẩy những file đc chọn lên )
+git pull (Cập nhật code + merge )
+git pull origin <Tên nhánh> (lấy tất cả code trong nhánh thay đổi về)
+git commit -m (lưu vào branch)
+git push -u origin <ten nhanh> (đẩy code trong nhánh lên)
+git branch (kiểm tra nhánh)
+git branch -m (ten_moi đổi tên nhánh hiện tại)
+git branch -a (Xem tất cả nhánh)
+git checkout <ten nhanh> (đổi nhánh đc chọn)
+git checkout -b <ten nhanh> (tạo và chuyển nhánh luôn)
+git remote add origin <repo-url> (liên kết project này với repo remote)
+git remote -v (xác nhận remote đã add đúng chưa)
+git clone <ten repo-url> (lấy toàn bộp code project về)
+git log --oneline <Hiện thị ra những commit cần lấy>
+
+git checkout kov
+git cherry-pick ⭐(Đã commit, lấy 1 vài commit)
+git stash (Chưa commit)
+git merge / git rebase (Lấy toàn bộ nhánh)
+
+ĐÃ COMMIT → Lấy 1 vài commit
+B1: Vào nhánh mình muốn lấy commit
+- git branch (kiểm tra nhánh)
+- git checkout <ten nhanh> (đổi nhánh đc chọn)
+B2: Lấy danh sách đã commit 
+- git log --oneline
+B3: Chuyển sang nhánh mình muốn lấy
+- git checkout <ten nhanh> (đổi nhánh đc chọn)
+B4: git cherry-pick <Lấy tên mãở B2 mình đã lấy VD:a1b2c3d Fix login bug>
+
+
+HƯỚNG DẪN MERGE NHÁNH
+B1: Kiểm tra nhánh
+- git branch (kiểm tra nhánh)
+B2: Đổi nhánh mình muốn merge
+- git checkout <Tên nhánh>
+<Nếu chưa có tạo va chuyển nhánh luôn dung: git branch -b <Tên nhánh>
+B3: Merge nhánh mình muốn lấy
+- git merge <Tên nhánh mình muốn merge>
+
+XÓA NHÁNH LOCAL
+- git branch -d <tên nhánh>       # xóa nhánh đã merge
+- git branch -D <tên nhánh>       # xóa nhánh bất kể đã merge hay chưa
+
+XÓA NHÁNH REMOTE
+- git push origin --delete <tên nhánh>
+
+SO SÁNH SỢ KHÁC NHAU GIỮA 2 NHÁNH
+- git diff main..feature           # xem khác biệt giữa nhánh main và feature
+- git log main..feature --oneline  # xem commit nào chưa merge
+
+
+TẠO NHÁNH THEO REMOTO
+git checkout -b <tên nhánh> origin/<tên nhánh>
+
+HỦY COMMIT CHƯA PUSH
+- git reset --soft HEAD~1      # giữ code trong working tree
+- git reset --hard HEAD~1      # xóa luôn code và commit
+
+
+HỦY MERGE
+- git merge --abort
+
+XEM CHI TIẾT REMOTE
+- git remote show origin
+
+QUẢN LÝ NHÁNH (BRANCH)
+* Xem nhánh
+	- git branch
+	- git branch -a
+* Tạo / đổi nhánh
+	- git checkout <tên-nhánh>
+	- git checkout -b <tên-nhánh>
+* Đổi tên nhánh
+	- git branch -m <tên-mới>
+* Xóa nhánh
+	- git branch -d <tên-nhánh>
+	- git push origin --delete <tên-nhánh>
+REMOTE – ORIGIN / UPSTREAM
+* Origin
+	- git remote add origin <repo-url>
+* Upstream (repo gốc)
+	- git remote add upstream <repo-gốc>
+	- git fetch upstream
+	- git merge upstream/main
+
+git config user.name (edit username)
+git config user.email (edit email)
+
